@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Journalytic CN Names",
+  "version": "0.1.0",
+  "description": "Replace company names with Chinese names on Journalytic ideas pages.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://qt.gtimg.cn/*",
+    "http://qt.gtimg.cn/*",
+    "https://push2.eastmoney.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://journalytic.com/ideas*",
+        "https://journalytic.com/*/ideas*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
